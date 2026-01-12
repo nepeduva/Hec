@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO METADATA -->
+    <title>HEC CGPA to Percentage Calculator | Official HEC Pakistan Tool</title>
+    <meta name="description" content="Convert your university CGPA to percentage instantly via the official HEC formula. Accurate for all Pakistani universities. Developed by Abdul Subhan.">
+    <meta name="author" content="Abdul Subhan">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #ffffff;
+            /* Balanced 60% whiteness for image clarity */
+            background-image: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)), 
+                              url('https://uploads.onecompiler.io/4463b6jgm/44acv29ha/9160.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tool-card {
+            background: #ffffff;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            border-radius: 32px;
+            width: 100%;
+        }
+
+        /* 10% increase in fatness: 448px (md) -> ~500px */
+        .medium-fat {
+            max-width: 500px;
+        }
+
+        .massive-input {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #15803d;
+            width: 100%;
+            max-width: 200px;
+        }
+
+        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .scale-btn.active {
+            background-color: #15803d;
+            color: white;
+            box-shadow: 0 4px 10px rgba(21, 128, 61, 0.2);
+        }
+
+        .hec-logo-med {
+            height: 95px;
+            width: auto;
+            border-radius: 20px;
+            object-fit: contain;
+        }
+
+        .result-gradient-box {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 1px solid #bbf7d0;
+        }
+
+        /* Mobile Top Button styling */
+        .mobile-calculate-trigger {
+            display: none;
+        }
+        
+        @media (max-width: 640px) {
+            .mobile-calculate-trigger {
+                display: flex;
+                position: fixed;
+                top: 1rem;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 50;
+                background: #15803d;
+                color: white;
+                padding: 0.5rem 1.5rem;
+                border-radius: 9999px;
+                font-weight: 700;
+                font-size: 0.875rem;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                align-items: center;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="p-4 pt-16 sm:pt-4">
+
+    <!-- Mobile-only top button -->
+    <button onclick="document.getElementById('cgpa').focus()" class="mobile-calculate-trigger animate-bounce">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7 7 7-7"/><path d="M12 19V5"/></svg>
+        Calculate Now
+    </button>
+
+    <!-- bread length increased by ~10% (500px) -->
+    <main class="w-full medium-fat">
+        <div class="tool-card p-7 md:p-10">
+            
+            <!-- Header Section -->
+            <header class="text-center mb-6">
+                <img src="https://uploads.onecompiler.io/4463b6jgm/44ad4bv44/9161.jpg" alt="HEC Pakistan Logo" class="hec-logo-med mx-auto mb-5 shadow-sm">
+                <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 mb-4">HEC CGPA Converter</h1>
+                
+                <!-- 5-Line Info Section -->
+                <div class="text-slate-700 text-[11px] text-left leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                    <p class="mb-1">• <strong>Official Multiplier:</strong> Uses the verified HEC conversion formula.</p>
+                    <p class="mb-1">• <strong>Wide Compliance:</strong> Valid for all HEC recognized Pakistani institutes.</p>
+                    <p class="mb-1">• <strong>Equivalence Ready:</strong> Required for local and foreign degree certificates.</p>
+                    <p class="mb-1">• <strong>Study Abroad:</strong> Essential for international university applications.</p>
+                    <p>• <strong>Scholarships:</strong> Verify eligibility for merit-based funding programs.</p>
+                </div>
+            </header>
+        
+            <!-- Compact Scale Switcher -->
+            <div class="flex justify-center mb-6">
+                <div class="inline-flex p-1.5 bg-slate-100 rounded-xl">
+                    <button onclick="setScale(4)" id="btn4" class="scale-btn active px-6 py-1.5 rounded-lg text-xs font-bold transition-all">4.0 Scale</button>
+                    <button onclick="setScale(5)" id="btn5" class="scale-btn px-6 py-1.5 rounded-lg text-xs font-bold text-slate-500 transition-all">5.0 Scale</button>
+                </div>
+            </div>
+        
+            <!-- Main Input Area -->
+            <div class="space-y-5">
+                <div class="bg-slate-50 rounded-2xl py-6 border border-slate-100 flex flex-col items-center focus-within:bg-white focus-within:border-green-200 transition-colors">
+                    <label id="inputLabel" class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Enter CGPA Score</label>
+                    <input 
+                        type="number" 
+                        id="cgpa" 
+                        placeholder="3.50" 
+                        step="0.01" 
+                        class="massive-input bg-transparent text-center outline-none placeholder:text-slate-200"
+                        autofocus
+                    >
+                </div>
+            
+                <button 
+                    onclick="calculate()"
+                    class="w-full bg-green-700 hover:bg-green-800 text-white font-extrabold py-4 rounded-xl text-lg shadow-lg transition-all active:scale-[0.98]"
+                >
+                    Get Percentage
+                </button>
+            </div>
+        
+            <!-- Result Section with Green Gradient -->
+            <div id="resultBox" class="hidden mt-6 p-6 rounded-3xl result-gradient-box text-center animate-in fade-in zoom-in duration-300">
+                <span class="text-[10px] font-bold text-green-700 uppercase tracking-widest">Percentage Equivalent</span>
+                <div id="resultVal" class="text-6xl font-black text-green-900 leading-tight mt-1">0%</div>
+            </div>
+        
+            <!-- Signature -->
+            <footer class="mt-8 pt-6 border-t border-slate-100 text-center">
+                <p class="text-[9px] font-bold text-slate-400 uppercase tracking-[0.3em] mb-1">Developed By</p>
+                <p class="text-green-700 font-extrabold text-2xl tracking-tighter">Abdul Subhan</p>
+            </footer>
+        </div>
+        
+        <p class="mt-6 text-center text-slate-500 text-[10px] font-bold uppercase tracking-[0.2em]">© 2026 Academic Standard</p>
+    </main>
+
+    <script>
+        let currentMax = 4;
+    
+        function setScale(num) {
+            currentMax = num;
+            document.getElementById('btn4').classList.toggle('active', num === 4);
+            document.getElementById('btn4').classList.toggle('text-slate-500', num !== 4);
+            document.getElementById('btn5').classList.toggle('active', num === 5);
+            document.getElementById('btn5').classList.toggle('text-slate-500', num !== 5);
+            document.getElementById('inputLabel').innerText = `Enter CGPA (Max ${num}.0)`;
+            document.getElementById('resultBox').classList.add('hidden');
+            document.getElementById('cgpa').focus();
+        }
+
+        function calculate() {
+            const input = document.getElementById('cgpa');
+            const box = document.getElementById('resultBox');
+            const valEl = document.getElementById('resultVal');
+            const val = parseFloat(input.value);
+
+            if (!isNaN(val) && val >= 0 && val <= currentMax) {
+                const factor = currentMax === 4 ? 25 : 20;
+                const percentage = (val * factor);
+                valEl.innerText = (Number.isInteger(percentage) ? percentage : percentage.toFixed(2)) + '%';
+                box.classList.remove('hidden');
+                
+                // On mobile, scroll to result if hidden
+                if (window.innerWidth < 640) {
+                    setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+                }
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('cgpa').addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') calculate();
+        });
+    </script>
+</body>
+</html>
+
+
