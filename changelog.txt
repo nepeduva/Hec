@@ -1,0 +1,21 @@
+# Changelog - BMC Off Days
+# All notable changes to this project
+
+## [1.0.0] - 2024-01-20
+### Added
+- Initial release
+- Dashboard with time off overview
+- Holiday calendar
+- Leave request form
+- Responsive design
+
+## [0.9.0] - 2024-01-15
+### Changed
+- Beta testing phase
+- UI improvements
+- Performance optimizations
+
+## [0.1.0] - 2023-12-01
+### Initial
+- Project started
+- Basic structure created

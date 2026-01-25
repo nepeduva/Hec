@@ -1,0 +1,26 @@
+# https://bmcoffdays.vercel.app/humans.txt
+
+/* TEAM */
+Developer: Your Name
+Site: https://github.com/yourusername
+Twitter: @yourhandle
+Location: City, Country
+
+Designer: Designer Name
+Site: https://portfolio.example.com
+
+/* THANKS */
+Thanks to: Vercel for hosting
+Thanks to: Open source community
+
+/* SITE */
+Last update: 2024
+Standards: HTML5, CSS3, JavaScript
+Components: React, Next.js
+Software: VS Code, Figma
+
+/* NOTE */
+This site is built with care for BMC employees
+to manage their time off effectively.
+
+# Keep smiling and take breaks! 😊

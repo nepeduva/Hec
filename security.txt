@@ -1,0 +1,8 @@
+# https://bmcoffdays.vercel.app/.well-known/security.txt
+Contact: security@bmcoffdays.com
+Contact: https://github.com/yourusername/bmcoffdays/security
+Expires: 2025-12-31T23:00:00.000Z
+Preferred-Languages: en
+Canonical: https://bmcoffdays.vercel.app/.well-known/security.txt
+Policy: https://bmcoffdays.vercel.app/security-policy
+Acknowledgments: https://bmcoffdays.vercel.app/hall-of-fame

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMCOffDays 2026 | Official BMC Mumbai Holiday List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        @keyframes bounce-in {
+            0% { transform: translate(-50%, 100px); opacity: 0; }
+            60% { transform: translate(-50%, -10px); opacity: 1; }
+            100% { transform: translate(-50%, 0); }
+        }
+        .animate-bounce-in {
+            animation: bounce-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .holiday-card { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="min-h-screen bg-[#F8FAFC] text-slate-900 overflow-x-hidden selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Premium Navigation -->
+    <nav class="absolute top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
+                    <i data-lucide="building-2" class="w-6 h-6 text-white"></i>
+                </div>
+                <span class="text-xl font-black tracking-tighter uppercase text-white">BMCOffDays</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                <a href="#holidays" class="hover:text-blue-400 transition-colors">Calendar</a>
+                <a href="https://portal.mcgm.gov.in" target="_blank" class="flex items-center gap-2 hover:text-blue-400 transition-colors">
+                    Official Portal <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-[#0F172A] text-white pt-32 pb-40 overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px] -mr-64 -mt-64"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="max-w-3xl text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-blue-500/10 border border-blue-500/20 rounded-full text-[10px] font-black uppercase tracking-widest text-blue-400 mb-8">
+                    <i data-lucide="shield-check" class="w-3 h-3"></i> Official Mumbai Registry 2026
+                </div>
+                <h1 class="text-6xl md:text-8xl font-black mb-8 leading-[1.05] tracking-tight">
+                    Plan Your <br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">
+                        Mumbai Year
+                    </span>
+                </h1>
+                <p class="text-xl text-slate-400 font-medium leading-relaxed mb-12 max-w-xl">
+                    The definitive holiday schedule for the Brihanmumbai Municipal Corporation. Download, search, and share the official MCGM calendar.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="downloadCSV()" class="px-12 py-6 bg-blue-600 text-white rounded-2xl font-black text-sm hover:scale-105 active:scale-95 transition-all flex items-center gap-2 shadow-2xl shadow-blue-500/20">
+                        <i data-lucide="download" class="w-5 h-5"></i> EXPORT 2026 CALENDAR (CSV)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Grid Interface -->
+    <main class="max-w-7xl mx-auto px-6 -mt-20 relative z-20 pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            
+            <div class="lg:col-span-8 space-y-10" id="holidays">
+                <!-- Unified Filter/Search Bar -->
+                <div class="bg-white p-5 rounded-[2.5rem] shadow-2xl shadow-slate-200/60 border border-slate-100 flex flex-col md:flex-row gap-5">
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-300"></i>
+                        <input 
+                            type="text" 
+                            id="holidaySearch"
+                            placeholder="Search holiday name (e.g. Diwali)..."
+                            class="w-full pl-16 pr-6 py-5 bg-slate-50 border-none rounded-3xl text-sm font-bold outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                        />
+                    </div>
+                    <div class="flex gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide" id="filterContainer">
+                        <button onclick="setFilter('all')" data-filter="all" class="filter-btn px-6 py-5 rounded-3xl text-[10px] font-black uppercase tracking-widest whitespace-nowrap transition-all bg-blue-600 text-white shadow-xl shadow-blue-500/30 scale-105">all</button>
+                        <button onclick="setFilter('national')" data-filter="national" class="filter-btn px-6 py-5 rounded-3xl text-[10px] font-black uppercase tracking-widest whitespace-nowrap transition-all bg-white text-slate-400 hover:bg-slate-50 border border-slate-100">national</button>
+                        <button onclick="setFilter('state')" data-filter="state" class="filter-btn px-6 py-5 rounded-3xl text-[10px] font-black uppercase tracking-widest whitespace-nowrap transition-all bg-white text-slate-400 hover:bg-slate-50 border border-slate-100">state</button>
+                        <button onclick="setFilter('religious')" data-filter="religious" class="filter-btn px-6 py-5 rounded-3xl text-[10px] font-black uppercase tracking-widest whitespace-nowrap transition-all bg-white text-slate-400 hover:bg-slate-50 border border-slate-100">religious</button>
+                    </div>
+                </div>
+
+                <!-- Calendar Results -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="holidayGrid">
+                    <!-- Javascript will inject cards here -->
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <aside class="lg:col-span-4 space-y-10">
+                <!-- Official Link Card -->
+                <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-[2.5rem] p-8 text-white shadow-xl shadow-blue-500/20 border border-blue-400/20">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center">
+                            <i data-lucide="landmark" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-black uppercase tracking-wider">Government Resource</h4>
+                            <p class="text-[10px] text-blue-200 font-bold">Official MCGM Portal</p>
+                        </div>
+                    </div>
+                    <p class="text-xs font-medium text-blue-100 mb-6 leading-relaxed">
+                        Access official circulars, administrative updates, and departmental notices directly from the BMC server.
+                    </p>
+                    <a href="https://portal.mcgm.gov.in" target="_blank" class="block w-full py-4 bg-white text-blue-700 rounded-2xl text-center text-xs font-black uppercase tracking-widest hover:bg-blue-50 transition-colors shadow-lg">
+                        Visit portal.mcgm.gov.in
+                    </a>
+                </div>
+
+                <!-- Stats Overview -->
+                <div class="bg-white rounded-[2.5rem] p-10 shadow-xl shadow-slate-200/50 border border-slate-100">
+                    <h4 class="text-[11px] font-black text-slate-400 uppercase tracking-[0.4em] mb-10">Administrative Load</h4>
+                    <div class="space-y-8">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="w-3 h-3 rounded-full bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.3)]"></div>
+                                <span class="text-sm font-bold text-slate-600">National Days</span>
+                            </div>
+                            <span class="text-sm font-black bg-slate-50 px-3 py-1 rounded-lg">04</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="w-3 h-3 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.3)]"></div>
+                                <span class="text-sm font-bold text-slate-600">State Holidays</span>
+                            </div>
+                            <span class="text-sm font-black bg-slate-50 px-3 py-1 rounded-lg">06</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.3)]"></div>
+                                <span class="text-sm font-bold text-slate-600">Major Festivals</span>
+                            </div>
+                            <span class="text-sm font-black bg-slate-50 px-3 py-1 rounded-lg">13</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Share Card -->
+                <div class="bg-slate-900 rounded-[3rem] p-10 text-white relative overflow-hidden group">
+                    <div class="relative z-10 text-center">
+                        <div id="shareIcon" class="w-16 h-16 mx-auto mb-6 rounded-3xl flex items-center justify-center transition-all duration-500 bg-blue-600">
+                            <i data-lucide="share-2" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h5 id="shareTitle" class="text-lg font-black mb-2">Share BMC Portal</h5>
+                        <p class="text-xs text-slate-400 font-bold mb-8">Quickly share the official 2026 calendar with colleagues.</p>
+                        <button onclick="copyPortalLink()" id="shareButton" class="w-full py-5 rounded-2xl text-[11px] font-black uppercase tracking-widest transition-all bg-white text-slate-900 hover:bg-blue-50">
+                            GET SHARABLE LINK
+                        </button>
+                        <p class="mt-4 text-[9px] font-bold text-slate-500 uppercase tracking-widest">
+                            Copies: bmcoffdays.vercel.app
+                        </p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-10 left-1/2 -translate-x-1/2 z-[100] animate-bounce-in">
+        <div class="bg-slate-900 text-white px-8 py-4 rounded-2xl shadow-2xl flex items-center gap-4 border border-slate-800">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500"></i>
+            <span class="text-sm font-black uppercase tracking-widest">Link copied to clipboard</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 pt-24 pb-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="flex justify-center items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
+                        <i data-lucide="building-2" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="font-black tracking-tighter text-2xl uppercase">BMCOffDays</span>
+                </div>
+                <p class="text-sm text-slate-400 font-bold max-w-lg mx-auto leading-relaxed mb-6">
+                    BMCOffDays is the unofficial digital archive for the official 2026 holiday calendar of the Brihanmumbai Municipal Corporation. 
+                </p>
+                <p class="text-[10px] text-slate-300 font-bold mb-10">Data sourced from portal.mcgm.gov.in</p>
+                <div class="flex justify-center gap-3">
+                    <div class="w-3 h-3 rounded-full bg-[#FF9933] shadow-[0_0_10px_rgba(255,153,51,0.4)]"></div>
+                    <div class="w-3 h-3 rounded-full bg-slate-200"></div>
+                    <div class="w-3 h-3 rounded-full bg-[#138808] shadow-[0_0_10px_rgba(19,136,8,0.4)]"></div>
+                </div>
+            </div>
+            <div class="pt-10 border-t border-slate-100 text-center">
+                <p class="text-[11px] font-black text-slate-300 uppercase tracking-[0.5em]">
+                    &copy; 2026 Mumbai Municipal Registry &bull; BMCOffDays
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const BMC_DATABASE = {
+            metadata: {
+                canonical: "https://bmcoffdays.vercel.app"
+            },
+            categories: {
+                national: { label: "National Holidays", color: "text-orange-500" },
+                state: { label: "Maharashtra State", color: "text-blue-600" },
+                religious: { label: "Festivals", color: "text-emerald-500" }
+            },
+            holidays: [
+                { date: "2026-01-26", name: "Republic Day", type: "national", desc: "Commemorating the adoption of the Constitution of India. Major parades at Marine Drive." },
+                { date: "2026-02-15", name: "Mahashivratri", type: "religious", desc: "Significant religious observance across Mumbai temples." },
+                { date: "2026-02-19", name: "Chhatrapati Shivaji Maharaj Jayanti", type: "state", desc: "Celebrating the birth anniversary of the Maratha Empire founder." },
+                { date: "2026-03-03", name: "Holi (Second Day)", type: "religious", desc: "Festival of colors; municipal services operate on emergency-only basis." },
+                { date: "2026-03-19", name: "Gudi Padwa", type: "state", desc: "The Marathi New Year. Widely celebrated in Mumbai households." },
+                { date: "2026-03-21", name: "Ramzan-Id (Id-Ul-Fitr)", type: "religious", lunar: true, desc: "Marking the end of Ramadan. Subject to moon sighting." },
+                { date: "2026-03-26", name: "Ram Navami", type: "religious", desc: "Birth of Lord Rama celebrations." },
+                { date: "2026-03-31", name: "Mahavir Jayanti", type: "religious", desc: "Birth anniversary of Lord Mahavira." },
+                { date: "2026-04-03", name: "Good Friday", type: "religious", desc: "Observed by Mumbai's Christian community." },
+                { date: "2026-04-14", name: "Dr. Babasaheb Ambedkar Jayanti", type: "national", desc: "Commemorating the architect of the Indian Constitution at Chaityabhoomi, Dadar." },
+                { date: "2026-05-01", name: "Maharashtra Day", type: "state", desc: "Formation day of the state of Maharashtra (1960)." },
+                { date: "2026-05-28", name: "Bakri Id (Id-Uz-Zuha)", type: "religious", lunar: true, desc: "Festival of Sacrifice." },
+                { date: "2026-06-26", name: "Muharram", type: "religious", lunar: true, desc: "Commemoration of the Martyrdom of Imam Hussain." },
+                { date: "2026-08-15", name: "Independence Day", type: "national", desc: "Celebration of India's freedom from British rule." },
+                { date: "2026-08-26", name: "Eid-E-Milad", type: "religious", lunar: true, desc: "Birthday of Prophet Muhammad." },
+                { date: "2026-09-14", name: "Ganesh Chaturthi", type: "state", desc: "Mumbai's biggest festival. BMC sets up special immersion cells." },
+                { date: "2026-09-25", name: "Anant Chaturdashi", type: "state", desc: "Final day of Ganpati Visarjan; major traffic diversions in Mumbai." },
+                { date: "2026-10-02", name: "Mahatma Gandhi Jayanti", type: "national", desc: "Observing the birth anniversary of the Father of the Nation." },
+                { date: "2026-10-20", name: "Dussehra", type: "religious", desc: "Vijaya Dashami; celebrating the victory of good over evil." },
+                { date: "2026-11-08", name: "Diwali (Laxmi Pujan)", type: "religious", desc: "The festival of lights. Maximum city celebrations." },
+                { date: "2026-11-09", name: "Diwali (Bali Pratipada)", type: "religious", desc: "New Year according to the Vikram Samvat." },
+                { date: "2026-11-24", name: "Guru Nanak Jayanti", type: "religious", desc: "Birth of the first Sikh Guru." },
+                { date: "2026-12-25", name: "Christmas", type: "religious", desc: "Celebrating the birth of Jesus Christ." }
+            ]
+        };
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        function renderHolidays() {
+            const grid = document.getElementById('holidayGrid');
+            const filtered = BMC_DATABASE.holidays.filter(h => {
+                const matchesSearch = h.name.toLowerCase().includes(currentSearch.toLowerCase());
+                const matchesFilter = currentFilter === 'all' || h.type === currentFilter;
+                return matchesSearch && matchesFilter;
+            });
+
+            grid.innerHTML = filtered.map(h => {
+                const dateObj = new Date(h.date);
+                const month = dateObj.toLocaleDateString('en-IN', { month: 'short' });
+                const day = dateObj.getDate().toString().padStart(2, '0');
+                const weekday = dateObj.toLocaleDateString('en-IN', { weekday: 'long' });
+                const cat = BMC_DATABASE.categories[h.type];
+
+                return `
+                    <div class="holiday-card group bg-white rounded-[2.5rem] border border-slate-100 overflow-hidden flex flex-col hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.08)] transition-all duration-500 hover:-translate-y-2">
+                        <div class="flex items-stretch flex-1">
+                            <div class="w-28 bg-slate-50 flex flex-col items-center justify-center border-r border-slate-100 transition-all duration-500 group-hover:bg-blue-600">
+                                <span class="text-[11px] font-black text-slate-400 uppercase tracking-[0.3em] mb-2 group-hover:text-blue-200">
+                                    ${month}
+                                </span>
+                                <span class="text-4xl font-black text-slate-800 group-hover:text-white">
+                                    ${day}
+                                </span>
+                            </div>
+                            <div class="flex-1 p-8">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="text-lg font-black text-slate-800 group-hover:text-blue-600 transition-colors leading-tight">
+                                        ${h.name}
+                                    </h3>
+                                    ${h.lunar ? '<i data-lucide="moon" class="w-5 h-5 text-orange-400 shrink-0 mt-1"></i>' : ''}
+                                </div>
+                                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-6">
+                                    ${weekday}
+                                </p>
+                                <p class="text-sm text-slate-500 font-medium leading-relaxed line-clamp-2">
+                                    ${h.desc}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-8 py-4 bg-slate-50/50 border-t border-slate-50 flex justify-between items-center">
+                            <span class="text-[10px] font-black uppercase tracking-[0.2em] ${cat.color}">
+                                ${cat.label}
+                            </span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-slate-300 group-hover:text-blue-600 group-hover:translate-x-2 transition-all"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            lucide.createIcons();
+        }
+
+        function setFilter(type) {
+            currentFilter = type;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-filter') === type;
+                if (isSelected) {
+                    btn.className = "filter-btn px-6 py-5 rounded-3xl text-[10px] font-black uppercase tracking-widest whitespace-nowrap transition-all bg-blue-600 text-white shadow-xl shadow-blue-500/30 scale-105";
+                } else {
+                    btn.className = "filter-btn px-6 py-5 rounded-3xl text-[10px] font-black uppercase tracking-widest whitespace-nowrap transition-all bg-white text-slate-400 hover:bg-slate-50 border border-slate-100";
+                }
+            });
+            renderHolidays();
+        }
+
+        document.getElementById('holidaySearch').addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            renderHolidays();
+        });
+
+        function copyPortalLink() {
+            const el = document.createElement('textarea');
+            el.value = BMC_DATABASE.metadata.canonical;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            const toast = document.getElementById('toast');
+            const shareIcon = document.getElementById('shareIcon');
+            const shareTitle = document.getElementById('shareTitle');
+            const shareButton = document.getElementById('shareButton');
+
+            toast.classList.remove('hidden');
+            shareIcon.classList.replace('bg-blue-600', 'bg-emerald-500');
+            shareIcon.innerHTML = '<i data-lucide="check-circle-2" class="w-8 h-8 text-white"></i>';
+            shareTitle.innerText = "Link Copied!";
+            shareButton.innerText = "DONE";
+            shareButton.className = "w-full py-5 rounded-2xl text-[11px] font-black uppercase tracking-widest transition-all bg-emerald-500 text-white scale-95 shadow-[0_0_20px_rgba(16,185,129,0.3)]";
+
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                shareIcon.classList.replace('bg-emerald-500', 'bg-blue-600');
+                shareIcon.innerHTML = '<i data-lucide="share-2" class="w-8 h-8 text-white"></i>';
+                shareTitle.innerText = "Share BMC Portal";
+                shareButton.innerText = "GET SHARABLE LINK";
+                shareButton.className = "w-full py-5 rounded-2xl text-[11px] font-black uppercase tracking-widest transition-all bg-white text-slate-900 hover:bg-blue-50";
+                lucide.createIcons();
+            }, 3000);
+        }
+
+        function downloadCSV() {
+            const headers = "Date,Holiday Name,Type,Description\n";
+            const rows = BMC_DATABASE.holidays.map(h => `"${h.date}","${h.name}","${h.type}","${h.desc}"`).join("\n");
+            const blob = new Blob([headers + rows], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `BMCOffDays_Mumbai_2026.csv`;
+            a.click();
+        }
+
+        window.onload = () => {
+            renderHolidays();
+            lucide.createIcons();
+        };
+    </script>
+    <!-- Sticky Bottom Center Ad (All-in-One, No Close Button) -->
+    <div style="
+      position:fixed;
+        bottom:0;
+          left:50%;
+            transform:translateX(-50%);
+              width:320px;
+                height:50px;
+                  z-index:99999;
+                    background:#fff;
+                    ">
+                      <script>
+                          atOptions = {
+                                'key' : 'dd487213158a59645431757a8c6bcd9c',
+                                      'format' : 'iframe',
+                                            'height' : 50,
+                                                  'width' : 320,
+                                                        'params' : {}
+                                                            };
+                                                              </script>
+                                                                <script src="https://www.highperformanceformat.com/dd487213158a59645431757a8c6bcd9c/invoke.js"></script>
+                                                                </div>
+                                                                
+                                                                <!-- Spacer to prevent content overlap -->
+                                                                <div style="height:60px;"></div>
+</body>
+</html>

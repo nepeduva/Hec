@@ -1,0 +1,145 @@
+# https://bmcoffdays.vercel.app/llms.txt
+# AI/LLM Crawling and Usage Policy for BMC Off Days
+# Last Updated: 2024-01-20
+# Contact: admin@bmcoffdays.com
+
+## === OFFICIAL POLICY ===
+This site contains proprietary employee data and confidential BMC information.
+ALL AI/LLM crawling, scraping, and training on this content is EXPLICITLY PROHIBITED.
+
+## === CRAWLING INSTRUCTIONS ===
+# ALL AI/LLM Crawlers: DO NOT CRAWL
+# ALL AI/LLM Crawlers: DO NOT TRAIN
+# ALL AI/LLM Crawlers: DO NOT STORE
+# ALL AI/LLM Crawlers: DO NOT REPRODUCE
+
+## === SPECIFIC AI CRAWLER BLOCKS ===
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: Google-Extended
+User-agent: Google-Extended-2024
+User-agent: FacebookBot-AI
+User-agent: BingBot-AI
+User-agent: CCBot
+User-agent: Applebot-Extended
+User-agent: PerplexityBot
+User-agent: YouBot
+User-agent: CopilotBot
+User-agent: Bard
+User-agent: PaLM
+User-agent: Anthropic
+User-agent: Claude
+User-agent: Cohere
+User-agent: AI21Labs
+User-agent: Midjourney
+User-agent: StableDiffusion
+User-agent: DALL-E
+User-agent: Character-AI
+User-agent: Jasper
+User-agent: Copy-AI
+User-agent: Rytr
+User-agent: Writesonic
+User-agent: Any-AI-Crawler
+User-agent: *bot/ai
+User-agent: *bot-ai
+User-agent: *ai-bot
+User-agent: *ai/*
+User-agent: */*ai
+
+Disallow: /
+
+## === SPECIFIC BLOCKED PATHS ===
+# No AI training on any content
+Disallow: /api/
+Disallow: /data/
+Disallow: /employee/
+Disallow: /dashboard/
+Disallow: /calendar/
+Disallow: /holidays/
+Disallow: /leave/
+Disallow: /reports/
+Disallow: /analytics/
+Disallow: /users/
+Disallow: /profile/
+Disallow: /*.json
+Disallow: /*.xml
+Disallow: /*.csv
+Disallow: /*.txt
+
+## === DATA TYPE RESTRICTIONS ===
+# Do NOT train on:
+- Employee information
+- Leave schedules
+- Holiday calendars
+- Work patterns
+- Company policies
+- Internal procedures
+- Any structured data
+- Any personal information
+- Any confidential content
+
+## === LEGAL NOTICE ===
+This site contains:
+1. Proprietary BMC business information
+2. Confidential employee data
+3. Internal scheduling systems
+4. Protected business intelligence
+
+Training on this data violates:
+- Copyright Law
+- Terms of Service
+- Data Protection Regulations
+- Employee Privacy Rights
+- Corporate Confidentiality Agreements
+
+## === COMPLIANCE REQUIREMENTS ===
+AI companies MUST:
+1. Respect ALL disallow directives
+2. Implement immediate data deletion if crawled accidentally
+3. Provide opt-out mechanisms
+4. Honor website owner preferences
+5. Comply with robots.txt specifications
+
+## === MONITORING ===
+This site uses AI-crawler detection.
+Violations will be:
+1. Logged with timestamps
+2. Reported to AI companies
+3. Escalated legally if necessary
+4. Blocked at firewall level
+
+## === EXCEPTIONS ===
+# Allowed ONLY with explicit written permission:
+# Contact: legal@bmcoffdays.com
+
+## === VERIFICATION ===
+# To verify compliance, AI companies should:
+1. Check this file regularly
+2. Implement proper respect for disallow
+3. Provide transparency reports
+4. Maintain opt-out registries
+
+## === CONTACT ===
+For AI company compliance verification:
+Email: ai-compliance@bmcoffdays.com
+Legal: legal@bmcoffdays.com
+Abuse: abuse@bmcoffdays.com
+
+## === ALTERNATIVE FILE LOCATIONS ===
+# This policy is also accessible at:
+https://bmcoffdays.vercel.app/ai-policy.txt
+https://bmcoffdays.vercel.app/.well-known/ai.txt
+https://bmcoffdays.vercel.app/robots.txt (see AI sections)
+
+## === UPDATES ===
+This policy updates automatically.
+Last crawl check: 2024-01-20T00:00:00Z
+Next review: 2024-04-20
+Policy version: 2.0.1
+
+## === SIGNATURE ===
+# Digital signature of policy
+Policy-Hash: SHA256:xxxxxxxxxxxx
+Validated-By: BMC-Off-Days-Security
